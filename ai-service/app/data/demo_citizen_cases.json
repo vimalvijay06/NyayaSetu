@@ -1,0 +1,20 @@
+[
+  {
+    "case_id": "demo-citizen-001",
+    "workflow_type": "CITIZEN",
+    "case_category": "RENTAL_DISPUTE",
+    "problem_description": "My landlord has not returned my ₹20,000 deposit after I vacated the apartment in Pune on June 30.",
+    "amount_disputed": 20000,
+    "district": "Pune",
+    "state": "Maharashtra"
+  },
+  {
+    "case_id": "demo-citizen-002",
+    "workflow_type": "CITIZEN",
+    "case_category": "CONSUMER_DISPUTE",
+    "problem_description": "Purchased a refrigerator online for ₹35,000 which arrived defective. Seller refusing replacement or refund.",
+    "amount_disputed": 35000,
+    "district": "Bengaluru",
+    "state": "Karnataka"
+  }
+]

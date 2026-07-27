@@ -1,0 +1,84 @@
+# ============================================================
+# NyayaSetu — docker-compose.yml.example
+# ============================================================
+# Copy this file to docker-compose.yml and fill in values.
+# Do NOT commit docker-compose.yml (it may contain secrets).
+# ============================================================
+
+version: "3.9"
+
+services:
+
+  # --------------------------------------------------------
+  # PostgreSQL Database
+  # --------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: nyayasetu-postgres
+    environment:
+      POSTGRES_DB: nyayasetu
+      POSTGRES_USER: nyayasetu_user
+      POSTGRES_PASSWORD: CHANGE_ME
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    restart: unless-stopped
+
+  # --------------------------------------------------------
+  # FastAPI AI Service
+  # --------------------------------------------------------
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: nyayasetu-ai-service
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - DATABASE_URL=postgresql://nyayasetu_user:CHANGE_ME@postgres:5432/nyayasetu
+      - CASE_DATA_PROVIDER=mock
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+    volumes:
+      - ./storage:/app/storage
+    restart: unless-stopped
+
+  # --------------------------------------------------------
+  # Spring Boot Backend
+  # --------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nyayasetu-backend
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/nyayasetu
+      - SPRING_DATASOURCE_USERNAME=nyayasetu_user
+      - SPRING_DATASOURCE_PASSWORD=CHANGE_ME
+      - AI_SERVICE_URL=http://ai-service:8000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+      - ai-service
+    restart: unless-stopped
+
+  # --------------------------------------------------------
+  # React Frontend (production build — for dev use npm run dev)
+  # --------------------------------------------------------
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: nyayasetu-frontend
+  #   ports:
+  #     - "3000:80"
+  #   depends_on:
+  #     - backend
+  #   restart: unless-stopped
+
+volumes:
+  postgres_data:

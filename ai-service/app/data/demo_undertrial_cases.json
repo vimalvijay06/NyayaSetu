@@ -1,0 +1,12 @@
+[
+  {
+    "case_id": "demo-undertrial-001",
+    "workflow_type": "UNDERTRIAL",
+    "cnr": "MHAH010012342023",
+    "fir_number": "FIR-102/2023",
+    "court": "District & Sessions Court, Pune",
+    "district": "Pune",
+    "state": "Maharashtra",
+    "acts_sections": ["IPC Section 379", "IPC Section 411"]
+  }
+]

@@ -1,0 +1,92 @@
+# ============================================================
+# NyayaSetu — Root .gitignore
+# ============================================================
+
+# ----------------------------------------------------------
+# React / Node
+# ----------------------------------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env
+
+# ----------------------------------------------------------
+# Python
+# ----------------------------------------------------------
+ai-service/venv/
+ai-service/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+ai-service/.env
+ai-service/*.egg-info/
+ai-service/.pytest_cache/
+ai-service/.mypy_cache/
+ai-service/.ruff_cache/
+*.coverage
+htmlcov/
+
+# ----------------------------------------------------------
+# Java / Maven
+# ----------------------------------------------------------
+backend/target/
+*.class
+*.jar
+*.war
+*.ear
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/.env
+
+# ----------------------------------------------------------
+# IDE & Editor
+# ----------------------------------------------------------
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ----------------------------------------------------------
+# OS
+# ----------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ----------------------------------------------------------
+# Runtime documents (user uploads & generated files)
+# Exceptions: keep the README files in these directories
+# ----------------------------------------------------------
+storage/documents/*
+!storage/documents/.gitkeep
+storage/generated/*
+!storage/generated/.gitkeep
+
+# ----------------------------------------------------------
+# Logs
+# ----------------------------------------------------------
+*.log
+logs/
+*.log.*
+
+# ----------------------------------------------------------
+# Secrets
+# ----------------------------------------------------------
+*.env
+!*.env.example
+secrets/
+credentials/
+
+# ----------------------------------------------------------
+# Docker overrides
+# ----------------------------------------------------------
+docker-compose.override.yml
