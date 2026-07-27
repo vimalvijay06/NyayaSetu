@@ -15,9 +15,11 @@ from enum import Enum
 # ============================================================
 
 class WorkflowType(str, Enum):
-    """The two primary NyayaSetu workflow types."""
+    """Primary NyayaSetu workflow types."""
     CITIZEN = "CITIZEN"
     UNDERTRIAL = "UNDERTRIAL"
+    UNKNOWN = "UNKNOWN"
+
 
 
 # ============================================================
