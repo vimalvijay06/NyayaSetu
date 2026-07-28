@@ -64,6 +64,27 @@ class Settings(BaseSettings):
     TELEPHONY_API_SECRET: str = ""
     SMS_SENDER_ID: str = ""
 
+    # Twilio (Member 3 — SMS / Voice)
+    TWILIO_ACCOUNT_SID: str = ""
+    TWILIO_AUTH_TOKEN: str = ""
+    TWILIO_PHONE_NUMBER: str = ""
+    TWILIO_VOICE_WEBHOOK_URL: str = ""
+    MSG91_API_KEY: str = ""
+    MSG91_TEMPLATE_ID: str = ""
+    SMS_TEST_MODE: bool = True
+    VOICE_TEST_MODE: bool = True
+
+    # Maps / geolocation (Member 3)
+    OPENSTREETMAP_USER_AGENT: str = "nyayasetu-app"
+
+    # Gemini model override (Member 3 explanations)
+    GEMINI_MODEL: str = "gemini-2.0-flash"
+
+    # Member 3 scheduler
+    MEMBER3_SCHEDULER_ENABLED: bool = True
+    MEMBER3_SLA_SCAN_HOURS: int = 1
+    REDIS_URL: str = "redis://localhost:6379/0"
+
     # ----------------------------------------------------------
     # Speech
     # ----------------------------------------------------------
@@ -71,6 +92,7 @@ class Settings(BaseSettings):
     STT_API_KEY: str = ""
     TTS_PROVIDER: str = "mock"
     TTS_API_KEY: str = ""
+    GOOGLE_APPLICATION_CREDENTIALS: str = ""
 
     # ----------------------------------------------------------
     # OCR
