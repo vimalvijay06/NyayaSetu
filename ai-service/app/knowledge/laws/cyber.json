@@ -1,0 +1,31 @@
+{
+  "source_id": "information_technology_act_2000",
+  "source_name": "Information Technology Act, 2000",
+  "document_title": "Information Technology and Cyber Crimes",
+  "court": "Legislative Statute",
+  "date": "2000-06-09",
+  "citation": "Act No. 21 of 2000",
+  "category": "CYBER_COMPLAINT",
+  "keywords": [
+    "cyber crime",
+    "hacking",
+    "data theft",
+    "online fraud",
+    "identity theft",
+    "IT Act"
+  ],
+  "sections": [
+    {
+      "section": "Section 43",
+      "text": "Penalty and compensation for damage to computer, computer system, etc."
+    },
+    {
+      "section": "Section 66",
+      "text": "Computer related offences. If any person, dishonestly or fraudulently, does any act referred to in section 43, he shall be punishable with imprisonment."
+    },
+    {
+      "section": "Section 66C",
+      "text": "Punishment for identity theft."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source_id": "rti_act_2005",
+  "source_name": "Right to Information Act, 2005",
+  "document_title": "Access to Public Information and Appeals",
+  "court": "Legislative Statute",
+  "date": "2005-06-15",
+  "citation": "Act No. 22 of 2005",
+  "category": "RTI_ASSISTANCE",
+  "keywords": [
+    "rti",
+    "information",
+    "public authority",
+    "appeal",
+    "transparency",
+    "PIO",
+    "first appeal"
+  ],
+  "sections": [
+    {
+      "section": "Section 6",
+      "text": "A person may request information by application to the Public Information Officer of the concerned public authority."
+    },
+    {
+      "section": "Section 7",
+      "text": "The PIO shall provide information within thirty days of receipt of the application, subject to prescribed exceptions."
+    },
+    {
+      "section": "Section 19",
+      "text": "An applicant may prefer a first appeal to the senior officer designated by the public authority within thirty days."
+    }
+  ]
+}

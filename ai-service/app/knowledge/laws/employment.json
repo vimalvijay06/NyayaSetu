@@ -1,0 +1,33 @@
+{
+  "source_id": "payment_of_wages_act",
+  "source_name": "Payment of Wages Act, 1936 & EPF Act, 1952",
+  "document_title": "Salary, Wages, and Provident Fund Grievances",
+  "court": "Legislative Statute",
+  "date": "1936-04-23",
+  "citation": "Act No. 4 of 1936; EPF Act 1952",
+  "category": "SALARY_PF_GRIEVANCE",
+  "keywords": [
+    "salary",
+    "wages",
+    "pf",
+    "provident fund",
+    "employment",
+    "employer",
+    "deduction",
+    "labour"
+  ],
+  "sections": [
+    {
+      "section": "Payment of Wages Act — Section 5",
+      "text": "Wages shall be paid before the expiry of the prescribed wage period without unauthorised deductions."
+    },
+    {
+      "section": "EPF Act — Section 7A",
+      "text": "The Commissioner may inquire into compliance with provident fund contributions and direct recovery of dues."
+    },
+    {
+      "section": "Industrial Disputes Act — Section 33C",
+      "text": "A workman may apply to the appropriate government for recovery of money due from an employer."
+    }
+  ]
+}
