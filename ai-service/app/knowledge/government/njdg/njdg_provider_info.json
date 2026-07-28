@@ -1,0 +1,6 @@
+{
+  "authority": "National Judicial Data Grid (NJDG)",
+  "access_status": "OFFICIAL_AUTOMATED_DATA_ACCESS_NOT_AVAILABLE",
+  "notes": "No authorized machine-readable API is currently available. Provider abstraction maintained for future direct integration.",
+  "source_status": "PROTOTYPE"
+}

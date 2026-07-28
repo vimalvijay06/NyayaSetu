@@ -1,0 +1,54 @@
+[
+  {
+    "category": "RENTAL_DISPUTE",
+    "jurisdiction": "India",
+    "source_name": "Model Tenancy Act, 2021",
+    "source_reference": "Section 21 & Section 22",
+    "summary": "Governs the rights and obligations of landlords and tenants. The security deposit for residential premises should not exceed two months' rent, and must be refunded by the landlord at the time of taking over vacant possession of the premises.",
+    "possible_routes": [
+      "Submit a grievance to the Rent Authority under Section 30 of the Model Tenancy Act.",
+      "Serve a legal notice to the landlord demanding the refund within a specified period (e.g., 15 days)."
+    ],
+    "required_information": [
+      "Rental agreement copy",
+      "Security deposit payment receipt/proof",
+      "Notice to vacate",
+      "Proof of handing over possession"
+    ]
+  },
+  {
+    "category": "CONSUMER_DISPUTE",
+    "jurisdiction": "India",
+    "source_name": "Consumer Protection Act, 2019",
+    "source_reference": "Section 2(9) & Section 34",
+    "summary": "Protects consumers against unfair trade practices, defective goods, and deficient services. A consumer can file a complaint with the District Consumer Disputes Redressal Commission for values up to 50 Lakhs.",
+    "possible_routes": [
+      "File a formal complaint on the National Consumer Helpline (NCH) portal.",
+      "File a case in the District Consumer Disputes Redressal Commission (e-Daakhil portal)."
+    ],
+    "required_information": [
+      "Invoice or bill of purchase",
+      "Proof of payment",
+      "Warranty card",
+      "Correspondence with the seller/manufacturer",
+      "Photos or videos of the defect"
+    ]
+  },
+  {
+    "category": "SALARY_PF_GRIEVANCE",
+    "jurisdiction": "India",
+    "source_name": "Payment of Wages Act, 1936",
+    "source_reference": "Section 5 & Section 15",
+    "summary": "Ensures timely payment of wages without unauthorized deductions. Employees can approach the Labour Commissioner or file a claim under Section 15.",
+    "possible_routes": [
+      "Register a grievance on the CPGRAMS portal or state Labour Department portal.",
+      "File a claim before the authority appointed under the Payment of Wages Act."
+    ],
+    "required_information": [
+      "Employment contract or offer letter",
+      "Payslips",
+      "Bank statements showing non-payment",
+      "Resignation letter or termination mail if applicable"
+    ]
+  }
+]

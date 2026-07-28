@@ -30,7 +30,8 @@ from typing import Dict, Any, Tuple, Optional
 from uuid import uuid4
 
 from app.core.constants import AGENT_INTAKE
-from app.core.enums import AgentStatus, InputType, WorkflowType
+from app.core.enums import AgentStatus, InputType, WorkflowType, CaseCategory
+from app.core.config import settings
 from app.schemas.agent_result import AgentResult
 from app.schemas.case_state import CaseState, DocumentInfo
 from app.schemas.intake_schemas import IntakeExtractionResult
@@ -68,6 +69,29 @@ class IntakeAgent:
         self.ocr_service = ocr_service or OCRService()
         self.speech_service = speech_service or SpeechService()
 
+    def _local_extraction(self, text: str) -> Dict[str, Any]:
+        import re
+        findings = {}
+        # 1. CNR search (2 alpha + 14 alpha-num)
+        cnr_match = re.search(r"\b[A-Za-z]{2}[A-Za-z0-9]{14}\b", text)
+        if cnr_match:
+            findings["cnr"] = cnr_match.group(0)
+
+        # 2. FIR number search (e.g. FIR No 123/2026)
+        fir_match = re.search(r"\bFIR\s*(?:No\.?|Number)?\s*([A-Za-z0-9\-/]+)", text, re.IGNORECASE)
+        if fir_match:
+            findings["fir_number"] = fir_match.group(1)
+
+        # 3. Amount search (e.g. ₹20,000)
+        amount_match = re.search(r"(?:Rs\.?|INR|₹|rupees?)\s*([0-9,]+)", text, re.IGNORECASE)
+        if amount_match:
+            clean_amount = amount_match.group(1).replace(",", "")
+            try:
+                findings["amount"] = float(clean_amount)
+            except Exception:
+                pass
+        return findings
+
     async def process_text(
         self,
         text: str,
@@ -82,18 +106,100 @@ class IntakeAgent:
         if not text or not text.strip():
             raise IntakeAgentError("EMPTY_INPUT", "Input text is empty.")
 
-        # Deterministic CNR normalization if user provided CNR explicitly
-        normalized_user_cnr = normalize_cnr(user_cnr) if user_cnr else None
+        # 1. Local Extraction First
+        local_facts = self._local_extraction(text)
+        discrepancies = []
 
-        # Call Gemini for structured extraction
+        # 2. Call Gemini for structured extraction with local fallback support
+        extraction = None
+        gemini_failed = False
         try:
-            extraction: IntakeExtractionResult = await self.gemini_service.extract_structured_intake(text)
+            extraction = await self.gemini_service.extract_structured_intake(text)
         except GeminiError as ge:
-            raise IntakeAgentError(ge.code, ge.message)
+            if ge.code == "GEMINI_NOT_CONFIGURED" and getattr(settings, "GEMINI_ENABLED", True):
+                raise IntakeAgentError(ge.code, ge.message)
+            gemini_failed = True
+        except Exception:
+            gemini_failed = True
 
-        # Merge extracted facts into dictionaries
-        cnr_final = normalized_user_cnr or normalize_cnr(extraction.cnr)
+        if gemini_failed:
+            # Construct local offline fallback model
+            wf = WorkflowType.UNKNOWN
+            if local_facts.get("cnr") or local_facts.get("fir_number") or "custody" in text.lower() or "arrest" in text.lower():
+                wf = WorkflowType.UNDERTRIAL
+            elif any(x in text.lower() for x in ["landlord", "deposit", "rent", "salary", "wage"]):
+                wf = WorkflowType.CITIZEN
+
+            cat = CaseCategory.UNKNOWN
+            if wf == WorkflowType.CITIZEN:
+                if "salary" in text.lower() or "wage" in text.lower():
+                    cat = CaseCategory.SALARY_GRIEVANCE
+                else:
+                    cat = CaseCategory.RENTAL_DISPUTE
+
+            extraction = IntakeExtractionResult(
+                workflow_type=wf,
+                case_category=cat,
+                problem_description=text.strip(),
+                cnr=local_facts.get("cnr"),
+                fir_number=local_facts.get("fir_number"),
+                amount=local_facts.get("amount"),
+                district=None,
+                court=None,
+                acts_sections=[],
+                important_dates=[],
+                custody_facts=[],
+                extracted_facts=[],
+                missing_information=["district", "court"] if wf == WorkflowType.UNDERTRIAL else ["amount"] if cat == CaseCategory.RENTAL_DISPUTE and not local_facts.get("amount") else [],
+                language_detected=language
+            )
+
+        # 3. Deterministic Merge and Discrepancy Rules
+        normalized_user_cnr = normalize_cnr(user_cnr) if user_cnr else None
+        local_cnr_norm = normalize_cnr(local_facts.get("cnr")) if local_facts.get("cnr") else None
+        gemini_cnr_norm = normalize_cnr(extraction.cnr) if extraction.cnr else None
+
+        # Hierarchy: User provided > Local regex parser > Gemini zero-shot
+        cnr_final = normalized_user_cnr or local_cnr_norm or gemini_cnr_norm
+
+        if local_cnr_norm and gemini_cnr_norm and local_cnr_norm != gemini_cnr_norm:
+            discrepancies.append(
+                f"Intake mismatch: local parsed CNR '{local_facts['cnr']}', Gemini parsed '{extraction.cnr}'"
+            )
+            if not normalized_user_cnr:
+                cnr_final = local_cnr_norm
+
+        # Helper to normalize FIR numbers for comparison
+        def clean_fir(val: str) -> str:
+            if not val:
+                return ""
+            val = val.lower().replace(" ", "").replace("-", "")
+            if val.startswith("fir"):
+                val = val[3:]
+            if val.startswith("no"):
+                val = val[2:]
+            return val
+
+        local_fir = local_facts.get("fir_number")
+        gemini_fir = extraction.fir_number
         
+        # Determine final FIR
+        fir_final = gemini_fir or local_fir
+        
+        if local_fir and gemini_fir:
+            if clean_fir(local_fir) != clean_fir(gemini_fir):
+                discrepancies.append(
+                    f"Intake mismatch: local parsed FIR '{local_fir}', Gemini parsed '{gemini_fir}'"
+                )
+                fir_final = local_fir
+
+        # Fallback to local parsed amount if gemini failed or returned None
+        amount_final = extraction.amount
+        local_amount = local_facts.get("amount")
+        if local_amount is not None:
+            if amount_final is None or amount_final != local_amount:
+                amount_final = local_amount
+
         dates_dict = {d.label: d.date_val for d in extraction.important_dates} if extraction.important_dates else {}
         facts_dict = {f.key: f.value for f in extraction.extracted_facts} if extraction.extracted_facts else {}
         custody_dict = {f.key: f.value for f in extraction.custody_facts} if extraction.custody_facts else {}
@@ -106,24 +212,32 @@ class IntakeAgent:
             case_category=extraction.case_category,
             problem_description=extraction.problem_description or text.strip(),
             cnr=cnr_final,
-            fir_number=extraction.fir_number,
+            fir_number=fir_final,
             district=extraction.district,
             court=extraction.court,
             acts_sections=extraction.acts_sections,
             extracted_facts={
-                "amount": extraction.amount,
+                "amount": amount_final,
                 "important_dates": dates_dict,
                 "custody_info": custody_dict,
                 "additional_facts": facts_dict,
+                "provenance_tags": {
+                    "cnr": "USER_PROVIDED" if user_cnr else ("LOCALLY_EXTRACTED" if local_facts.get("cnr") else "MODEL_EXTRACTED"),
+                    "fir_number": "LOCALLY_EXTRACTED" if local_facts.get("fir_number") else "MODEL_EXTRACTED",
+                    "amount": "LOCALLY_EXTRACTED" if local_facts.get("amount") else "MODEL_EXTRACTED"
+                }
             },
             missing_information=extraction.missing_information or [],
-            human_review_required=False,
+            human_review_required=len(discrepancies) > 0,
+            discrepancies=discrepancies
         )
 
         explanation = (
             f"Universal Intake Agent extracted case facts. Workflow classified as '{extraction.workflow_type}' "
             f"and category as '{extraction.case_category}'."
         )
+        if gemini_failed:
+            explanation += " Note: Processed via local offline fallback parser."
 
         agent_result = AgentResult(
             agent_name=self.agent_name,
@@ -135,10 +249,12 @@ class IntakeAgent:
                 "extracted_facts": case_state.extracted_facts,
                 "cnr": case_state.cnr,
                 "fir_number": case_state.fir_number,
+                "fallback_used": gemini_failed
             },
             explanation=explanation,
             missing_information=case_state.missing_information,
-            human_review_required=False,
+            human_review_required=case_state.human_review_required,
+            discrepancies=case_state.discrepancies
         )
 
         return agent_result, case_state

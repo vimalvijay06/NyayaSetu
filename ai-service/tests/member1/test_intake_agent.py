@@ -183,3 +183,61 @@ def test_speech_unconfigured_safety():
     with pytest.raises(SpeechError) as exc_info:
         speech_service.transcribe_audio(b"AUDIO_BYTES_DUMMY")
     assert exc_info.value.code == "SPEECH_SERVICE_NOT_CONFIGURED"
+
+
+# ============================================================
+# Test 10: OCR Service is_configured reports True (Tesseract installed)
+# ============================================================
+def test_ocr_service_configured():
+    """Verify OCRService detects the Tesseract binary correctly."""
+    ocr_service = OCRService()
+    assert ocr_service.is_configured(), (
+        "OCRService.is_configured() returned False — "
+        "Tesseract binary not found. Check TESSERACT_CMD in .env."
+    )
+
+
+# ============================================================
+# Test 11: Live OCR — extract text from a real generated image
+# ============================================================
+def test_ocr_live_image_extraction():
+    """
+    Live OCR test: generates a synthetic PNG with known text,
+    runs it through the real Tesseract engine, and checks extraction.
+    No mocks — this validates the full OCR pipeline end-to-end.
+    """
+    from PIL import Image, ImageDraw, ImageFont
+    import io as _io
+
+    ocr_service = OCRService()
+
+    if not ocr_service.is_configured():
+        pytest.skip("Tesseract not configured — skipping live OCR test.")
+
+    # Create a white 400x100 image with black text
+    img = Image.new("RGB", (400, 80), color=(255, 255, 255))
+    draw = ImageDraw.Draw(img)
+    test_text = "CNR MHAH010012342023 FIR 102/2023"
+    # Use default font (no external font needed)
+    draw.text((10, 20), test_text, fill=(0, 0, 0))
+
+    buffer = _io.BytesIO()
+    img.save(buffer, format="PNG")
+    image_bytes = buffer.getvalue()
+
+    result = ocr_service.extract_text_from_image(image_bytes)
+
+    assert isinstance(result, dict)
+    assert "text" in result
+    assert "has_text" in result
+    assert "confidence" in result
+    # OCR should extract at least some of the text
+    extracted = result["text"].upper().replace(" ", "")
+    assert result["has_text"] is True, (
+        f"OCR returned has_text=False. Extracted: '{result['text']}'"
+    )
+    # Check at least the word CNR or MHAH was picked up
+    assert any(kw in result["text"].upper() for kw in ["CNR", "MHAH", "FIR", "102"]), (
+        f"OCR did not extract expected keywords. Got: '{result['text']}'"
+    )
+

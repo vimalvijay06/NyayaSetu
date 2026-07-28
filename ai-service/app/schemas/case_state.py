@@ -76,6 +76,17 @@ class RiskFlag(BaseModel):
     human_review_required: bool = False
 
 
+class RiskFinding(BaseModel):
+    """A risk or concern identified in a legal document, with metadata."""
+    risk_type: Optional[str] = None
+    severity: Optional[str] = None  # LOW, MEDIUM, HIGH, CRITICAL
+    description: Optional[str] = None
+    evidence: Optional[str] = None
+    source: Optional[str] = None  # e.g., PROTOTYPE_SCREENING_RULE
+    confidence_basis: Optional[str] = None
+    human_review_required: bool = False
+
+
 class DraftDocument(BaseModel):
     """An AI-generated draft legal document."""
     draft_id: Optional[str] = None
@@ -191,6 +202,9 @@ class CaseState(BaseModel):
     # ----------------------------------------------------------
     risk_flags: Optional[List[RiskFlag]] = None
     legal_review_status: Optional[LegalReviewStatus] = None
+    risk_findings: Optional[List[RiskFinding]] = None
+    eligibility_screening: Optional[Dict[str, Any]] = None
+    screening_priority_score: Optional[int] = None
 
     # ----------------------------------------------------------
     # Agent 4 output — Precedents

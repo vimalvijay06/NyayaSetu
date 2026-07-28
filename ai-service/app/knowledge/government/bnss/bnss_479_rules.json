@@ -1,0 +1,79 @@
+[
+  {
+    "rule_id": "BNSS_479_01",
+    "title": "Bail for first-time undertrial prisoners after one-third detention",
+    "legal_source": {
+      "authority": "India Code",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "479(1) Proviso 1",
+      "source_url": "https://indiacode.nic.in/handle/123456789/20059",
+      "verified_at": "2026-07-28"
+    },
+    "required_facts": ["custody_duration_days", "max_imprisonment_days", "is_first_time_offender"],
+    "conditions": [
+      {
+        "field": "is_first_time_offender",
+        "operator": "equals",
+        "value": true
+      },
+      {
+        "field": "custody_duration_days",
+        "operator": "greater_than_or_equal_to",
+        "expression": "max_imprisonment_days / 3"
+      }
+    ],
+    "exceptions": [
+      {
+        "field": "has_death_penalty",
+        "value": true
+      },
+      {
+        "field": "has_life_imprisonment",
+        "value": true
+      },
+      {
+        "field": "has_multiple_pending_cases",
+        "value": true
+      }
+    ],
+    "output_status": "POTENTIALLY_ELIGIBLE_FOR_REVIEW",
+    "human_review_required": true,
+    "source_status": "OFFICIAL_VERIFIED"
+  },
+  {
+    "rule_id": "BNSS_479_02",
+    "title": "Bail for general undertrial prisoners after half detention",
+    "legal_source": {
+      "authority": "India Code",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "479(1)",
+      "source_url": "https://indiacode.nic.in/handle/123456789/20059",
+      "verified_at": "2026-07-28"
+    },
+    "required_facts": ["custody_duration_days", "max_imprisonment_days"],
+    "conditions": [
+      {
+        "field": "custody_duration_days",
+        "operator": "greater_than_or_equal_to",
+        "expression": "max_imprisonment_days / 2"
+      }
+    ],
+    "exceptions": [
+      {
+        "field": "has_death_penalty",
+        "value": true
+      },
+      {
+        "field": "has_life_imprisonment",
+        "value": true
+      },
+      {
+        "field": "has_multiple_pending_cases",
+        "value": true
+      }
+    ],
+    "output_status": "POTENTIALLY_ELIGIBLE_FOR_REVIEW",
+    "human_review_required": true,
+    "source_status": "OFFICIAL_VERIFIED"
+  }
+]

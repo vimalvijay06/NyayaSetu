@@ -28,6 +28,17 @@ class Settings(BaseSettings):
     # LLM
     # ----------------------------------------------------------
     GEMINI_API_KEY: str = ""
+    GEMINI_MODEL: str = "gemini-2.0-flash"
+    GEMINI_ENABLED: bool = True
+    GEMINI_TIMEOUT_SECONDS: int = 30
+    GEMINI_MAX_RETRIES: int = 5
+    GEMINI_RETRY_BASE_DELAY: float = 2.0
+    GEMINI_TEMPERATURE: float = 0.1
+
+    AGENT1_GEMINI_ENABLED: bool = True
+    AGENT2_GEMINI_ENABLED: bool = True
+    AGENT3_GEMINI_EXPLANATION_ENABLED: bool = True
+
 
     # ----------------------------------------------------------
     # Database
@@ -60,6 +71,12 @@ class Settings(BaseSettings):
     STT_API_KEY: str = ""
     TTS_PROVIDER: str = "mock"
     TTS_API_KEY: str = ""
+
+    # ----------------------------------------------------------
+    # OCR
+    # ----------------------------------------------------------
+    TESSERACT_CMD: str = ""
+
 
     # ----------------------------------------------------------
     # Vector Database (future)
