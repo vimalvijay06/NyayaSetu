@@ -1,0 +1,32 @@
+[
+  {
+    "rule_id": "CIT_RENT_01",
+    "case_category": "RENTAL_DISPUTE",
+    "condition": "unclear_deposit_return_timeline",
+    "risk_type": "UNCLEAR_DEPOSIT_RETURN",
+    "severity": "MEDIUM",
+    "explanation": "No clear timeline for returning the security deposit was found in the text description or agreement facts.",
+    "required_fields": ["amount"],
+    "source_reference": "PROTOTYPE_SCREENING_RULE"
+  },
+  {
+    "rule_id": "CIT_RENT_02",
+    "case_category": "RENTAL_DISPUTE",
+    "condition": "non_refundable_deposit",
+    "risk_type": "UNFAIR_CLAUSE",
+    "severity": "HIGH",
+    "explanation": "The terms suggest that the security deposit is non-refundable under all circumstances, which is potentially unfair or one-sided.",
+    "required_fields": ["amount"],
+    "source_reference": "PROTOTYPE_SCREENING_RULE"
+  },
+  {
+    "rule_id": "CIT_SALARY_01",
+    "case_category": "SALARY_PF_GRIEVANCE",
+    "condition": "wage_non_payment",
+    "risk_type": "WAGE_NON_PAYMENT",
+    "severity": "HIGH",
+    "explanation": "Potential non-payment of wages or salary detected.",
+    "required_fields": [],
+    "source_reference": "PROTOTYPE_SCREENING_RULE"
+  }
+]

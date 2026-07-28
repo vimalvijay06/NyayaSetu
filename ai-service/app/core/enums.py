@@ -15,9 +15,11 @@ from enum import Enum
 # ============================================================
 
 class WorkflowType(str, Enum):
-    """The two primary NyayaSetu workflow types."""
+    """Primary NyayaSetu workflow types."""
     CITIZEN = "CITIZEN"
     UNDERTRIAL = "UNDERTRIAL"
+    UNKNOWN = "UNKNOWN"
+
 
 
 # ============================================================
@@ -205,3 +207,42 @@ class UndertrialCaseStatus(str, Enum):
     HEARING = "HEARING"
     ORDER = "ORDER"
     NEXT_ACTION = "NEXT_ACTION"
+
+
+# ============================================================
+# Member 1 Workflow State Machine
+# ============================================================
+
+class Member1WorkflowState(str, Enum):
+    """Explicit workflow states for Member 1 multi-agent state machine."""
+    RECEIVED = "RECEIVED"
+    INTAKE_PROCESSING = "INTAKE_PROCESSING"
+    INTAKE_COMPLETE = "INTAKE_COMPLETE"
+    NEEDS_MORE_INFORMATION = "NEEDS_MORE_INFORMATION"
+    CASE_DATA_LOOKUP = "CASE_DATA_LOOKUP"
+    CASE_DATA_AVAILABLE = "CASE_DATA_AVAILABLE"
+    ECOURTS_HUMAN_ACTION_REQUIRED = "ECOURTS_HUMAN_ACTION_REQUIRED"
+    WAITING_FOR_OFFICIAL_CASE_DATA = "WAITING_FOR_OFFICIAL_CASE_DATA"
+    CASE_VERIFICATION_PROCESSING = "CASE_VERIFICATION_PROCESSING"
+    CASE_VERIFICATION_COMPLETE = "CASE_VERIFICATION_COMPLETE"
+    LEGAL_REASONING_PROCESSING = "LEGAL_REASONING_PROCESSING"
+    LEGAL_REASONING_COMPLETE = "LEGAL_REASONING_COMPLETE"
+    LEGAL_SCREENING_PROCESSING = "LEGAL_SCREENING_PROCESSING"
+    HUMAN_REVIEW_REQUIRED = "HUMAN_REVIEW_REQUIRED"
+    MEMBER1_COMPLETE = "MEMBER1_COMPLETE"
+    FAILED_RETRYABLE = "FAILED_RETRYABLE"
+    FAILED_FINAL = "FAILED_FINAL"
+
+
+# ============================================================
+# Case Data Provenance
+# ============================================================
+
+class CaseDataProvenance(str, Enum):
+    """Provenance status tracking for retrieved case records."""
+    MOCK = "MOCK"
+    OFFICIAL_AUTHORIZED_API = "OFFICIAL_AUTHORIZED_API"
+    OFFICIAL_USER_ASSISTED = "OFFICIAL_USER_ASSISTED"
+    OFFICIAL_SMS_RESPONSE = "OFFICIAL_SMS_RESPONSE"
+    UNVERIFIED_IMPORT = "UNVERIFIED_IMPORT"
+

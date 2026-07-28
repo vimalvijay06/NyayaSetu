@@ -1,0 +1,34 @@
+{
+  "IPC Section 379": {
+    "offence_id": "IPC_379",
+    "name": "Theft",
+    "max_imprisonment_days": 1095,
+    "has_death_penalty": false,
+    "has_life_imprisonment": false,
+    "source_status": "OFFICIAL_VERIFIED"
+  },
+  "IPC Section 411": {
+    "offence_id": "IPC_411",
+    "name": "Dishonestly receiving stolen property",
+    "max_imprisonment_days": 1095,
+    "has_death_penalty": false,
+    "has_life_imprisonment": false,
+    "source_status": "OFFICIAL_VERIFIED"
+  },
+  "IPC Section 302": {
+    "offence_id": "IPC_302",
+    "name": "Murder",
+    "max_imprisonment_days": 36500,
+    "has_death_penalty": true,
+    "has_life_imprisonment": true,
+    "source_status": "OFFICIAL_VERIFIED"
+  },
+  "IPC Section 376": {
+    "offence_id": "IPC_376",
+    "name": "Rape",
+    "max_imprisonment_days": 36500,
+    "has_death_penalty": false,
+    "has_life_imprisonment": true,
+    "source_status": "OFFICIAL_VERIFIED"
+  }
+}

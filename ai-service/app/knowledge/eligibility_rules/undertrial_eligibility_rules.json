@@ -1,0 +1,20 @@
+[
+  {
+    "rule_id": "UT_ELIG_01",
+    "condition": "prolonged_custody",
+    "eligibility_status": "POTENTIALLY_ELIGIBLE_FOR_REVIEW",
+    "severity": "HIGH",
+    "explanation": "Verified detention duration exceeds the prototype screening threshold of 180 days.",
+    "required_fields": ["custody_duration_days", "acts_sections"],
+    "source_status": "PROTOTYPE_NOT_FOR_LEGAL_RELIANCE"
+  },
+  {
+    "rule_id": "UT_ELIG_02",
+    "condition": "custody_threshold_check",
+    "eligibility_status": "POTENTIALLY_ELIGIBLE_FOR_REVIEW",
+    "severity": "MEDIUM",
+    "explanation": "Detention duration is between 90 and 180 days, suggesting screening review priority.",
+    "required_fields": ["custody_duration_days", "acts_sections"],
+    "source_status": "PROTOTYPE_NOT_FOR_LEGAL_RELIANCE"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "source_id": "GOV_BNSS_479",
+    "source_name": "BNSS 2023 Section 479",
+    "authority": "India Code",
+    "document_title": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+    "source_url": "https://indiacode.nic.in/handle/123456789/20059",
+    "retrieved_at": "2026-07-28T09:40:00Z",
+    "last_verified_at": "2026-07-28T09:40:00Z",
+    "effective_date": "2024-07-01",
+    "document_version": "1.0.0",
+    "section_number": "479",
+    "data_type": "LAW_RULE_DATA",
+    "jurisdiction": "Central India",
+    "source_status": "OFFICIAL_VERIFIED",
+    "local_file": "bnss/bnss_479_rules.json",
+    "notes": "Verified default bail and maximum detention periods."
+  },
+  {
+    "source_id": "GOV_NALSA_UTRC",
+    "source_name": "NALSA UTRC SOP",
+    "authority": "National Legal Services Authority (NALSA)",
+    "document_title": "Standard Operating Procedure (SOP) for Under-Trial Review Committees (UTRCs)",
+    "source_url": "https://nalsa.gov.in/library/sop-utrc",
+    "retrieved_at": "2026-07-28T09:40:00Z",
+    "last_verified_at": "2026-07-28T09:40:00Z",
+    "effective_date": "2018-01-01",
+    "document_version": "1.0.0",
+    "data_type": "AGGREGATE_GOVERNMENT_STATISTICS",
+    "jurisdiction": "All India",
+    "source_status": "OFFICIAL_ARCHIVED",
+    "local_file": "nalsa/nalsa_utrc_metadata.json",
+    "notes": "Guidance on UTRC meeting frequencies and cases selection criteria."
+  }
+]
