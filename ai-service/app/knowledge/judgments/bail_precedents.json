@@ -1,0 +1,24 @@
+[
+  {
+    "case_title": "Common Cause (A Regd. Society) vs. Union of India",
+    "court": "Supreme Court of India",
+    "year": 2018,
+    "judgment_date": "2018-09-12",
+    "citation": "(2018) 5 SCC 1",
+    "legal_principle": "Timely hearing and expeditious trial for undertrials",
+    "summary": "The Supreme Court emphasised that prolonged undertrial detention requires judicial scrutiny and adherence to speedy trial principles.",
+    "keywords": ["undertrial", "custody", "bail", "hearing", "delay"],
+    "category": "UNDERTRIAL"
+  },
+  {
+    "case_title": "Arnesh Kumar vs. State of Bihar",
+    "court": "Supreme Court of India",
+    "year": 2014,
+    "judgment_date": "2014-07-02",
+    "citation": "(2014) 8 SCC 273",
+    "legal_principle": "Arrest guidelines and bail considerations in cognizable offences",
+    "summary": "Guidelines on arrest in offences punishable with imprisonment up to seven years, reinforcing judicial oversight before custodial arrest in appropriate cases.",
+    "keywords": ["bail", "arrest", "fir", "custody", "criminal"],
+    "category": "UNDERTRIAL"
+  }
+]

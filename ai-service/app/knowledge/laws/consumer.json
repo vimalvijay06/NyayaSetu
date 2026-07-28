@@ -1,0 +1,32 @@
+{
+  "source_id": "consumer_protection_act_2019",
+  "source_name": "Consumer Protection Act, 2019",
+  "document_title": "Rights and Remedies for Defective Goods and Deficient Services",
+  "court": "Legislative Statute",
+  "date": "2019-08-09",
+  "citation": "Act No. 35 of 2019",
+  "category": "CONSUMER_DISPUTE",
+  "keywords": [
+    "consumer",
+    "defective",
+    "refund",
+    "replacement",
+    "unfair trade practice",
+    "complaint",
+    "warranty"
+  ],
+  "sections": [
+    {
+      "section": "Section 2(7)",
+      "text": "Consumer means a person who buys any goods or avails any service for consideration and includes any user of such goods or beneficiary of such service."
+    },
+    {
+      "section": "Section 35",
+      "text": "A consumer may file a complaint with the District Commission within the local limits of whose jurisdiction the opposite party resides or carries on business, or where the cause of action arises."
+    },
+    {
+      "section": "Section 38",
+      "text": "The District Commission shall have jurisdiction to entertain complaints where the value of goods or services paid does not exceed one crore rupees."
+    }
+  ]
+}

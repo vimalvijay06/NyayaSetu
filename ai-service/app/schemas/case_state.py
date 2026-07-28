@@ -200,10 +200,14 @@ class CaseState(BaseModel):
     # ----------------------------------------------------------
     # Agent 5 output — Priority and actions
     # ----------------------------------------------------------
-    priority: Optional[PriorityLevel] = None
-    priority_reasons: Optional[List[str]] = None
+    priority_level: Optional[PriorityLevel] = None
     case_readiness: Optional[CaseReadiness] = None
+    missing_documents: Optional[List[str]] = None
+    missing_information: Optional[List[str]] = None
     recommended_actions: Optional[List[str]] = None
+    legal_aid_required: bool = False
+    escalation_required: bool = False
+    next_step: Optional[str] = None
 
     # ----------------------------------------------------------
     # Agent 6 output — Drafts

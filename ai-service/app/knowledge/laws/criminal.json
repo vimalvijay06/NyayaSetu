@@ -1,0 +1,33 @@
+{
+  "source_id": "crpc_bail_provisions",
+  "source_name": "Code of Criminal Procedure, 1973 — Bail Provisions",
+  "document_title": "Bail, Custody, and Undertrial Rights",
+  "court": "Legislative Statute",
+  "date": "1974-01-01",
+  "citation": "CrPC Sections 436–439",
+  "category": "UNDERTRIAL",
+  "keywords": [
+    "bail",
+    "undertrial",
+    "custody",
+    "fir",
+    "arrest",
+    "criminal",
+    "hearing",
+    "anticipatory bail"
+  ],
+  "sections": [
+    {
+      "section": "Section 436",
+      "text": "In bailable offences, bail is a right subject to compliance with conditions prescribed by law."
+    },
+    {
+      "section": "Section 437",
+      "text": "In non-bailable offences, bail may be granted by the court having jurisdiction, subject to judicial discretion and statutory restrictions."
+    },
+    {
+      "section": "Section 439",
+      "text": "The High Court or Court of Session may direct release on bail of a person accused of a non-bailable offence."
+    }
+  ]
+}

@@ -107,9 +107,9 @@ class PriorityLevel(str, Enum):
 
 class CaseReadiness(str, Enum):
     """Evidence and information completeness assessment."""
-    COMPLETE = "COMPLETE"
-    PARTIAL = "PARTIAL"
-    INCOMPLETE = "INCOMPLETE"
+    READY = "READY"
+    PARTIALLY_READY = "PARTIALLY_READY"
+    NOT_READY = "NOT_READY"
 
 
 # ============================================================
