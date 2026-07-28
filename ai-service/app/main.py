@@ -13,6 +13,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.routes import (
+    member1,
     intake,
     reasoning,
     risk,
@@ -76,6 +77,7 @@ app.add_middleware(
 # ------------------------------------------------------------
 # Routes
 # ------------------------------------------------------------
+app.include_router(member1.router,       prefix="/api", tags=["Member 1 Orchestration"])
 app.include_router(intake.router,        prefix="/api", tags=["Agent 1 — Intake"])
 app.include_router(reasoning.router,     prefix="/api", tags=["Agent 2 — Reasoning"])
 app.include_router(risk.router,          prefix="/api", tags=["Agent 3 — Risk"])

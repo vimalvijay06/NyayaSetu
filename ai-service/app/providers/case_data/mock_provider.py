@@ -29,6 +29,11 @@ class MockCaseDataProvider(BaseCaseDataProvider):
                 "acts_sections": ["IPC Section 379", "IPC Section 411"],
                 "next_hearing_date": "2026-08-15",
                 "judge": "Hon'ble District Judge-3",
+                "is_first_time_offender": True,
+                "has_multiple_pending_cases": False,
+                "has_death_penalty": False,
+                "has_life_imprisonment": False,
+                "max_imprisonment_days": 1095,
                 "custody_information": {
                     "in_custody": True,
                     "detention_start_date": "2025-06-10",
@@ -41,6 +46,9 @@ class MockCaseDataProvider(BaseCaseDataProvider):
     async def get_case_by_cnr(self, cnr: str) -> Optional[Dict[str, Any]]:
         """Return mock case data for registered demo CNR or structured synthetic response."""
         cnr_clean = cnr.strip().upper()
+        if "NOTFOUND" in cnr_clean or cnr_clean.endswith("99"):
+            return None
+            
         if cnr_clean in self._demo_cases:
             return self._demo_cases[cnr_clean]
         

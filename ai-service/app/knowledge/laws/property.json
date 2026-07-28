@@ -1,0 +1,27 @@
+{
+  "source_id": "transfer_of_property_act_1882",
+  "source_name": "Transfer of Property Act, 1882",
+  "document_title": "Laws relating to transfer of property by act of parties",
+  "court": "Legislative Statute",
+  "date": "1882-02-17",
+  "citation": "Act No. 4 of 1882",
+  "category": "PROPERTY_DISPUTE",
+  "keywords": [
+    "property",
+    "transfer",
+    "lease",
+    "mortgage",
+    "sale",
+    "gift"
+  ],
+  "sections": [
+    {
+      "section": "Section 54",
+      "text": "'Sale' is a transfer of ownership in exchange for a price paid or promised or part-paid and part-promised."
+    },
+    {
+      "section": "Section 105",
+      "text": "A lease of immovable property is a transfer of a right to enjoy such property, made for a certain time, express or implied, or in perpetuity."
+    }
+  ]
+}

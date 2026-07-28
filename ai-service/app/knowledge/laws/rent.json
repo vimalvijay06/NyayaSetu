@@ -1,0 +1,33 @@
+{
+  "source_id": "model_rent_control_act",
+  "source_name": "Model Rent Control Act (State Adaptations)",
+  "document_title": "Security Deposit and Tenant Rights",
+  "court": "Legislative Statute",
+  "date": "1999-01-01",
+  "citation": "Model Act — State Rent Control Legislation",
+  "category": "RENTAL_DISPUTE",
+  "keywords": [
+    "rent",
+    "landlord",
+    "tenant",
+    "deposit",
+    "security deposit",
+    "eviction",
+    "lease",
+    "rental"
+  ],
+  "sections": [
+    {
+      "section": "Section 12",
+      "text": "No landlord shall recover more than two months' rent as security deposit unless otherwise permitted by state-specific rent control legislation."
+    },
+    {
+      "section": "Section 15",
+      "text": "Upon lawful vacation of premises, the landlord shall refund the security deposit within the period prescribed by applicable state rent control law, after lawful deductions for unpaid rent or damages."
+    },
+    {
+      "section": "Section 18",
+      "text": "A tenant may seek relief before the Rent Controller or appropriate civil forum for wrongful withholding of deposit."
+    }
+  ]
+}
