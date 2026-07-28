@@ -7,6 +7,8 @@ Run with:
     uvicorn app.main:app --reload --port 8000
 """
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -23,6 +25,23 @@ from app.api.routes import (
 )
 from app.core.config import settings
 
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Start / stop Member 3 SLA scheduler around the app lifecycle."""
+    from app.agents.member3.scheduler.jobs import start_scheduler, shutdown_scheduler
+
+    try:
+        start_scheduler()
+    except Exception:
+        pass
+    yield
+    try:
+        shutdown_scheduler()
+    except Exception:
+        pass
+
+
 # ------------------------------------------------------------
 # Application
 # ------------------------------------------------------------
@@ -36,6 +55,7 @@ app = FastAPI(
     version="0.1.0",
     docs_url="/docs",
     redoc_url="/redoc",
+    lifespan=lifespan,
 )
 
 # ------------------------------------------------------------
